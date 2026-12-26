@@ -5,6 +5,7 @@ on:
   push:
     branches: ["**"]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -32,8 +33,8 @@ jobs:
           keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android \
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 365 -dname "CN=Android Debug"
       - name: Build
-        run: ./scripts/build_apk.sh
+        run: POCKETNT_APP_ID=com.pocketnt.app.test ./scripts/build_apk.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: PocketNT-debug
+          name: PocketNT-Adreno-test
           path: build-apk/PocketNT.apk
